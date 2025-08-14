@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mushab — Neon Parallax Portfolio (All Effects)</title>
+  <meta name="description"
+    content="Single‑file site with parallax, neon pulse, floating icons, 3D tilt, skills meters, projects, carousel, emoji rain, mini‑games, chatbot, and EmailJS contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <style>
+    :root {
+      --bg1: #0f0c29;
+      --bg2: #302b63;
+      --bg3: #24243e;
+      --glass: rgba(255, 255, 255, 0.08);
+      --stroke: rgba(255, 255, 255, 0.18);
+      --text: #e8f1ff;
+      --muted: #a7b3c7;
+      --accent: #8a5cf6;
+      --accent2: #00e5ff;
+      --success: #16d176;
+      --warn: #ffb020;
+      --danger: #ff4d6d;
+      --neon: #27e0ff;
+      --neon2: #ff2fd1;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      overflow-x: hidden;
+    }
+
+    /* PARALLAX SCENE */
+    .parallax {
+      position: relative;
+      height: 82vh;
+      overflow: hidden;
+      background: radial-gradient(1000px 600px at -10% -10%, rgba(255, 255, 255, 0.06), transparent 60%),
+        radial-gradient(1200px 700px at 110% 0%, rgba(0, 229, 255, .08), transparent 60%);
+      border-bottom: 1px solid var(--stroke);
+    }
+
+    .layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .sky {
+      background: linear-gradient(180deg, rgba(0, 0, 30, .6), transparent 60%)
+    }
+
+    .clouds::before,
+    .clouds::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 40%;
+      top: 10%;
+      background:
+        radial-gradient(120px 60px at 10% 40%, rgba(255, 255, 255, .35), transparent 60%),
+        radial-gradient(160px 70px at 30% 20%, rgba(255, 255, 255, .28), transparent 60%),
+        radial-gradient(140px 70px at 55% 35%, rgba(255, 255, 255, .25), transparent 60%),
+        radial-gradient(170px 80px at 80% 25%, rgba(255, 255, 255, .22), transparent 60%);
+      filter: blur(6px);
+    }
+
+    .mountains {
+      bottom: -10%;
+      background:
+        linear-gradient(to top, rgba(15, 20, 40, 1) 0%, rgba(15, 20, 40, 0.0) 60%),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="%230c0f21"/><stop offset="1" stop-color="%23161b33"/></linearGradient></defs><path d="M0 250 L120 180 L200 220 L300 140 L420 210 L520 110 L640 210 L760 130 L900 220 L1020 170 L1200 240 L1200 300 L0 300 Z" fill="url(%23g)"/></svg>') bottom/cover no-repeat;
+    }
+
+    .stars {
+      background-image: radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, .6), transparent),
+        radial-gradient(1.5px 1.5px at 60% 10%, rgba(255, 255, 255, .7), transparent),
+        radial-gradient(1.5px 1.5px at 80% 60%, rgba(255, 255, 255, .7), transparent),
+        radial-gradient(1px 1px at 30% 70%, rgba(255, 255, 255, .6), transparent);
+      background-repeat: repeat;
+      opacity: .7
+    }
+
+    /* Floating small icons */
+    .float-icons {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-size: 28px;
+      opacity: .9
+    }
+
+    .float-icons span {
+      position: absolute;
+      animation: drift 16s linear infinite;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, .5))
+    }
+
+    .float-icons span.i1 {
+      left: 8%;
+      top: 55%
+    }
+
+    .float-icons span.i2 {
+      left: 70%;
+      top: 30%;
+      animation-duration: 20s
+    }
+
+    .float-icons span.i3 {
+      left: 40%;
+      top: 15%;
+      animation-duration: 24s
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-18px)
+      }
+
+      100% {
+        transform: translateY(0)
+      }
+    }
+
+    /* HERO CONTENT */
+    .hero {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: center;
+      padding: 28px 16px 20px;
+      max-width: 1100px;
+      margin: 0 auto
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--stroke);
+      border-radius: 28px;
+      padding: 22px;
+      backdrop-filter: blur(12px) saturate(140%);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .35)
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 14px
+    }
+
+    .headline {
+      font-size: clamp(32px, 5vw, 64px);
+      margin: 6px 0 8px;
+      font-weight: 800;
+      line-height: 1.05
+    }
+
+    .neon-pulse {
+      color: #fff;
+      text-shadow: 0 0 12px var(--neon), 0 0 28px var(--neon2), 0 0 56px var(--neon2);
+      animation: pulse 2.2s ease-in-out infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        text-shadow: 0 0 8px var(--neon), 0 0 18px var(--neon2), 0 0 36px var(--neon2)
+      }
+
+      50% {
+        text-shadow: 0 0 16px var(--neon2), 0 0 36px var(--neon), 0 0 72px var(--neon)
+      }
+    }
+
+    .typing {
+      border-right: 3px solid var(--accent2);
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block
+    }
+
+    .lead {
+      color: var(--muted);
+      margin: 6px 0 16px
+    }
+
+    /* See more button */
+    .see-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700
+    }
+
+    .see-more .chev {
+      display: inline-block;
+      animation: bounce 1.6s infinite
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(6px)
+      }
+    }
+
+    /* Profile photo with 3D tilt + neon border */
+    .pfp-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .pfp {
+      width: min(320px, 80%);
+      aspect-ratio: 1;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--stroke);
+      position: relative;
+      box-shadow: 0 0 25px rgba(39, 224, 255, .35), inset 0 0 25px rgba(255, 47, 209, .18)
+    }
+
+    .pfp img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.05)
+    }
+
+    .pfp .placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .tilt {
+      transform-style: preserve-3d;
+      transition: transform .12s ease, box-shadow .12s ease
+    }
+
+    .tilt:hover {
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .45), 0 0 40px rgba(39, 224, 255, .25)
+    }
+
+    /* NAVBAR & UTIL */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, 0));
+      padding: 10px 16px;
+      backdrop-filter: saturate(140%) blur(10px);
+      border-bottom: 1px solid var(--stroke)
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: .5px
+    }
+
+    .brand .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(45deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 20px var(--accent)
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: 500
+    }
+
+    .nav a:hover {
+      color: #fff
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      border-radius: 14px;
+      color: #0e0e16;
+      background: #fff;
+      font-weight: 700;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .25)
+    }
+
+    .btn.ghost {
+      background: var(--glass);
+      color: var(--text);
+      border: 1px solid var(--stroke)
+    }
+
+    .util {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .clock {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: rgba(255, 255, 255, .06);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke)
+    }
+
+    /* Sections */
+    section {
+      padding: 50px 16px
+    }
+
+    h2 {
+      font-size: clamp(22px, 3vw, 34px);
+      margin: 0 0 16px
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px
+    }
+
+    @media(min-width:800px) {
+      .grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    /* Counters */
+    .counter {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, 0.06)
+    }
+
+    .counter .num {
+      font-size: 32px;
+      font-weight: 800
+    }
+
+    .counter .lbl {
+      color: var(--muted)
+    }
+
+    /* Skills */
+    .skill {
+      padding: 16px;
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .06)
+    }
+
+    .skill .top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-weight: 600
+    }
+
+    .bar {
+      height: 10px;
+      background: rgba(255, 255, 255, .12);
+      border-radius: 999px;
+      overflow: hidden
+    }
+
+    .bar .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 18px rgba(0, 229, 255, .35) inset;
+      border-radius: 999px;
+      transition: width 1.2s ease
+    }
+
+    /* Project cards */
+    .card.proj {
+      position: relative
+    }
+
+    .proj .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px
+    }
+
+    .tilt-card {
+      transition: transform .12s ease, box-shadow .12s ease
+    }
+
+    .tilt-card:hover {
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .45), 0 0 40px rgba(39, 224, 255, .25)
+    }
+
+    /* Carousel */
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, .06)
+    }
+
+    .track {
+      display: flex;
+      transition: transform .4s ease
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 240px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 28px
+    }
+
+    .slide.s1 {
+      background: linear-gradient(135deg, #2b5876, #4e4376)
+    }
+
+    .slide.s2 {
+      background: linear-gradient(135deg, #11998e, #38ef7d)
+    }
+
+    .slide.s3 {
+      background: linear-gradient(135deg, #fc5c7d, #6a82fb)
+    }
+
+    .car-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: #fff;
+      cursor: pointer
+    }
+
+    .car-btn.prev {
+      left: 10px
+    }
+
+    .car-btn.next {
+      right: 10px
+    }
+
+    /* Chatbot */
+    .chat-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1px solid var(--stroke);
+      background: linear-gradient(145deg, var(--accent), var(--accent2));
+      color: #0b0b14;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .35);
+      z-index: 30
+    }
+
+    .chat {
+      position: fixed;
+      right: 18px;
+      bottom: 88px;
+      width: min(360px, 92vw);
+      height: 420px;
+      border-radius: 20px;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      background: rgba(10, 12, 22, .92);
+      border: 1px solid var(--stroke);
+      backdrop-filter: blur(12px);
+      z-index: 30
+    }
+
+    .chat header {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--stroke)
+    }
+
+    .chat header strong {
+      letter-spacing: .3px
+    }
+
+    .chat .log {
+      flex: 1;
+      overflow: auto;
+      padding: 12px
+    }
+
+    .msg {
+      max-width: 80%;
+      margin: 8px 0;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid var(--stroke)
+    }
+
+    .msg.me {
+      margin-left: auto;
+      background: linear-gradient(145deg, rgba(138, 92, 246, .35), rgba(0, 229, 255, .25));
+    }
+
+    .chat footer {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      border-top: 1px solid var(--stroke)
+    }
+
+    .chat input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, .06);
+      color: var(--text)
+    }
+
+    .chat button {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    /* Footer */
+    footer.site {
+      padding: 30px 16px;
+      color: var(--muted);
+      text-align: center
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    /* Emoji rain */
+    .emoji {
+      position: fixed;
+      font-size: 24px;
+      pointer-events: none;
+      animation: fall 1.2s linear forwards;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, .4))
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(180deg);
+        opacity: .2
+      }
+    }
+
+    /* Social icons */
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, .06);
+      text-decoration: none;
+      color: #fff;
+      font-size: 18px;
+      box-shadow: inset 0 0 20px rgba(39, 224, 255, .08)
+    }
+
+    .socials a:hover {
+      box-shadow: 0 0 18px rgba(0, 229, 255, .35), inset 0 0 20px rgba(255, 47, 209, .18);
+      transform: translateY(-2px)
+    }
+
+    /* Modals (Mini‑games) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, .55);
+      z-index: 40
+    }
+
+    .modal .box {
+      width: min(520px, 92vw);
+      background: rgba(15, 16, 30, .95);
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      padding: 16px
+    }
+
+    /* TicTacToe */
+    .ttt {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px
+    }
+
+    .cell {
+      height: 80px;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: 800;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, .06);
+      cursor: pointer
+    }
+
+    /* Responsive */
+    @media(max-width:880px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      .parallax {
+        height: 88vh
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="brand"><span class="dot"></span> <span>Mushab</span></div>
+    <div class="util">
+      <div class="clock" id="clock">--:--:--</div>
+      <a class="btn ghost" href="#about">About</a>
+      <a class="btn ghost" href="#skills">Skills</a>
+      <a class="btn ghost" href="#projects">Projects</a>
+      <a class="btn ghost" href="#awards">Awards</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- PARALLAX SCENE -->
+  <header class="parallax" id="top">
+    <div class="layer stars" data-speed="0.1"></div>
+    <div class="layer sky" data-speed="0.15"></div>
+    <div class="layer clouds" data-speed="0.3"></div>
+    <div class="layer mountains" data-speed="0.6"></div>
+    <div class="layer float-icons" data-speed="0.25">
+      <span class="i1">❤️</span>
+      <span class="i2">💻</span>
+      <span class="i3">🎶</span>
+    </div>
+
+    <div class="hero container">
+      <div class="card tilt">
+        <div class="pill">👋 Hi, I'm</div>
+        <h1 class="headline"><span class="typing neon-pulse" id="type">Mushab</span></h1>
+        <p class="lead" id="desc">Fun & creative guy who loves animations, neon effects, and playful UIs. This space is
+          my magic lab. ✨</p>
+        <a href="#about" class="see-more">See More <span class="chev">⬇</span></a>
+      </div>
+      <div class="pfp-wrap">
+        <div class="pfp card tilt" id="pfpCard">
+          <img id="profileImg" src="" alt="Profile placeholder" style="display:none" />
+          <div class="placeholder">
+            <div>
+              <div style="font-size:42px; text-align:center">🖼️</div>
+              <div style="margin-top:6px">Your photo here</div>
+              <label class="btn" style="margin-top:10px; cursor:pointer">Upload Photo
+                <input id="photoFile" type="file" accept="image/*" hidden>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <section id="stats">
+      <h2>My Stats</h2>
+      <div class="grid cols-3">
+        <div class="counter card tilt">
+          <div class="num" data-target="25">0</div>
+          <div class="lbl">Projects</div>
+        </div>
+        <div class="counter card tilt">
+          <div class="num" data-target="2.3" data-decimal="true">0</div>
+          <div class="lbl">k Followers</div>
+        </div>
+        <div class="counter card tilt">
+          <div class="num" data-target="14">0</div>
+          <div class="lbl">Achievements</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="card tilt">
+        <p class="small"><strong>Tip:</strong> Scroll to see effects. Hover cards for 3D tilt & glow. Click anywhere for
+          emoji rain. 🌧️🙂</p>
+        <div class="socials" style="display:flex; gap:10px; margin-top:10px">
+          <a href="#" title="GitHub">🐙</a>
+          <a href="#" title="Instagram">📸</a>
+          <a href="#" title="LinkedIn">💼</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills Meters</h2>
+      <div class="grid cols-2">
+        <div class="skill tilt">
+          <div class="top"><span>HTML/CSS/JS</span><span>90%</span></div>
+          <div class="bar">
+            <div class="fill" data-fill="90"></div>
+          </div>
+        </div>
+        <div class="skill tilt">
+          <div class="top"><span>React</span><span>75%</span></div>
+          <div class="bar">
+            <div class="fill" data-fill="75"></div>
+          </div>
+        </div>
+        <div class="skill tilt">
+          <div class="top"><span>Java</span><span>70%</span></div>
+          <div class="bar">
+            <div class="fill" data-fill="70"></div>
+          </div>
+        </div>
+        <div class="skill tilt">
+          <div class="top"><span>UI/UX</span><span>80%</span></div>
+          <div class="bar">
+            <div class="fill" data-fill="80"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid cols-3">
+        <div class="card proj tilt tilt-card">
+          <strong>Snowy Notes App</strong>
+          <p class="small">A pretty notepad with snow & autosave.</p>
+          <div class="actions">
+            <a class="btn" href="#">Live Demo</a>
+            <a class="btn ghost" href="#">GitHub</a>
+          </div>
+        </div>
+        <div class="card proj tilt tilt-card">
+          <strong>Romantic Chatbot</strong>
+          <p class="small">Cute replies + hidden commands.</p>
+          <div class="actions">
+            <a class="btn" href="#">Live Demo</a>
+            <a class="btn ghost" href="#">GitHub</a>
+          </div>
+        </div>
+        <div class="card proj tilt tilt-card">
+          <strong>Tic‑Tac‑Toe Pro</strong>
+          <p class="small">Smart opponent with glow UI.</p>
+          <div class="actions">
+            <button class="btn" id="openTTT">Play</button>
+            <a class="btn ghost" href="#">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards">
+      <h2>Awards & Achievements</h2>
+      <div class="carousel tilt" id="carousel">
+        <div class="track" id="track">
+          <div class="slide s1">🏆 Hackathon Finalist</div>
+          <div class="slide s2">🥇 Top Project Award</div>
+          <div class="slide s3">🎖 Community Helper</div>
+        </div>
+        <button class="car-btn prev" id="prev">◀</button>
+        <button class="car-btn next" id="next">▶</button>
+      </div>
+    </section>
+
+    <section id="mini">
+      <h2>Mini Game — Click to Impress</h2>
+      <div class="card tilt"
+        style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+        <div>
+          <p class="small">Click the button as many times as you can in 5 seconds. Show me what you got! 😉</p>
+          <button class="btn" id="impressBtn">Start</button>
+          <span class="small" id="impressInfo"></span>
+        </div>
+        <div id="impressScore" style="font-size:36px; font-weight:800">0</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <div class="card tilt">
+        <form id="contactForm">
+          <div style="display:grid; gap:10px; grid-template-columns:1fr 1fr">
+            <input required name="name" placeholder="Your name"
+              style="padding:10px 12px; border-radius:10px; border:1px solid var(--stroke); background:rgba(255,255,255,.06); color:#fff" />
+            <input required name="email" type="email" placeholder="Your email"
+              style="padding:10px 12px; border-radius:10px; border:1px solid var(--stroke); background:rgba(255,255,255,.06); color:#fff" />
+          </div>
+          <textarea required name="message" rows="4" placeholder="Your message"
+            style="margin-top:10px; width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--stroke); background:rgba(255,255,255,.06); color:#fff"></textarea>
+          <div style="display:flex; gap:10px; align-items:center; margin-top:10px">
+            <button class="btn" type="submit">Send via EmailJS</button>
+            <span class="small">Configure your EmailJS keys in the script below.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">Made with ❤️ — © <span id="yr"></span> Mushab</footer>
+
+  <!-- Floating Chatbot -->
+  <button class="chat-fab" id="chatFab">💬</button>
+  <div class="chat" id="chat">
+    <header>
+      <strong>Chat with Iqra 🤖</strong>
+      <button class="btn ghost" id="closeChat">Close</button>
+    </header>
+    <div class="log" id="chatLog"></div>
+    <footer>
+      <input id="chatInput" placeholder="Hidden cmds: 'photo bhejo', 'gaana', 'impress', 'tic', 'help'" />
+      <button id="sendChat">Send</button>
+    </footer>
+  </div>
+
+  <!-- Audio (you can replace music.mp3 in same folder) -->
+  <audio id="bgMusic" src="music.mp3" preload="metadata" loop></audio>
+
+  <!-- MODALS -->
+  <div class="modal" id="tttModal">
+    <div class="box">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <strong>Tic‑Tac‑Toe</strong>
+        <button class="btn ghost" id="closeTTT">Close</button>
+      </div>
+      <div class="small" id="tttInfo">You are X. First to 3 in a row wins.</div>
+      <div class="ttt" id="ttt"></div>
+      <div style="display:flex; gap:10px; margin-top:10px">
+        <button class="btn" id="resetTTT">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---- CLOCK & YEAR ----
+    function pad(n) {return n.toString().padStart(2, '0')}
+    function tick() {const d = new Date(); const t = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; document.getElementById('clock').textContent = t}
+    setInterval(tick, 1000); tick(); document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // ---- TYPEWRITER for name & description ----
+    (function typewriter() {const el = document.getElementById('type'); const txt = 'Mushab'; let i = 0; el.textContent = ''; const iv = setInterval(() => {el.textContent += txt[i++]; if (i >= txt.length) {clearInterval(iv)} }, 120);})();
+    (function typeDesc() {const el = document.getElementById('desc'); const txt = el.textContent; let i = 0; el.textContent = ''; const iv = setInterval(() => {el.textContent += txt[i++]; if (i >= txt.length) {clearInterval(iv)} }, 18);})();
+
+    // ---- PARALLAX SCROLLING ----
+    const layers = [...document.querySelectorAll('.parallax .layer')];
+    function parallax() {const y = window.scrollY; layers.forEach(l => {const s = parseFloat(l.dataset.speed || 0); l.style.transform = `translateY(${y * s * -0.2}px)`;});}
+    window.addEventListener('scroll', parallax);
+
+    // ---- 3D TILT (cards & pfp) ----
+    function attachTilt(el) {
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width; const y = (e.clientY - r.top) / r.height; const rx = (y - .5) * 10; const ry = (x - .5) * -10; el.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      el.addEventListener('mouseleave', () => {el.style.transform = 'perspective(800px) rotateX(0) rotateY(0)'});
+    }
+    document.querySelectorAll('.tilt').forEach(attachTilt);
+
+    // ---- COUNTERS ----
+    const obs = new IntersectionObserver(entries => {entries.forEach(e => {if (e.isIntersecting) {const num = e.target.querySelector('.num'); const target = parseFloat(num.dataset.target); const decimal = num.dataset.decimal; let cur = 0; const step = Math.max(target / 120, decimal ? 0.02 : 1); const iv = setInterval(() => {cur += step; if (cur >= target) {cur = target; clearInterval(iv)} num.textContent = decimal ? cur.toFixed(1) : Math.floor(cur);}, 16); obs.unobserve(e.target);} });}, {threshold: .5});
+    document.querySelectorAll('.counter').forEach(c => obs.observe(c));
+
+    // ---- SKILLS METERS ----
+    const obs2 = new IntersectionObserver(es => {es.forEach(e => {if (e.isIntersecting) {e.target.querySelectorAll('.fill').forEach(f => {f.style.width = f.dataset.fill + '%';}); obs2.unobserve(e.target);} });}, {threshold: .3});
+    document.querySelectorAll('#skills .skill').forEach(s => obs2.observe(s));
+
+    // ---- PHOTO UPLOAD PREVIEW ----
+    const photoInput = document.getElementById('photoFile'); const profileImg = document.getElementById('profileImg');
+    photoInput.addEventListener('change', e => {const file = e.target.files[0]; if (!file) return; const url = URL.createObjectURL(file); profileImg.src = url; profileImg.style.display = 'block'; profileImg.onload = () => URL.revokeObjectURL(url); document.querySelector('.pfp .placeholder').style.display = 'none';});
+
+    // ---- CAROUSEL ----
+    const track = document.getElementById('track'); let idx = 0; function go(n) {const slides = track.children.length; idx = (n + slides) % slides; track.style.transform = `translateX(-${idx * 100}%)`;}
+    document.getElementById('prev').onclick = () => go(idx - 1); document.getElementById('next').onclick = () => go(idx + 1); let auto = setInterval(() => go(idx + 1), 3500);
+    document.getElementById('carousel').addEventListener('mouseenter', () => clearInterval(auto)); document.getElementById('carousel').addEventListener('mouseleave', () => auto = setInterval(() => go(idx + 1), 3500));
+
+    // ---- EMOJI RAIN on click ----
+    const EMOJIS = ['✨', '💖', '🔥', '💫', '🎉', '🌟', '😎', '😍', '❤️'];
+    window.addEventListener('click', (e) => {if (e.target.closest('.chat, .modal')) return; for (let i = 0; i < 6; i++) {const s = document.createElement('div'); s.className = 'emoji'; s.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)]; s.style.left = (e.clientX + (Math.random() * 40 - 20)) + 'px'; s.style.top = (e.clientY + (Math.random() * 10 - 5)) + 'px'; s.style.transition = 'transform 1.2s'; document.body.appendChild(s); setTimeout(() => s.remove(), 1300);} });
+
+    // ---- MINI GAME: CLICK TO IMPRESS ----
+    const impressBtn = document.getElementById('impressBtn'); const scoreEl = document.getElementById('impressScore'); const infoEl = document.getElementById('impressInfo');
+    let running = false, clicks = 0, timer = null;
+    function endGame() {running = false; clearTimeout(timer); const msg = clicks > 60 ? 'Legend! 🔥' : clicks > 40 ? 'Pro! 😎' : clicks > 20 ? 'Nice! 👍' : 'Warm‑up 😉'; infoEl.textContent = ' — ' + msg;}
+    impressBtn.onclick = () => {if (!running) {clicks = 0; scoreEl.textContent = '0'; infoEl.textContent = ' — Go go go!'; running = true; impressBtn.textContent = 'Click!'; timer = setTimeout(endGame, 5000);} else {clicks++; scoreEl.textContent = String(clicks);} };
+
+    // ---- TIC‑TAC‑TOE MINI GAME ----
+    const ttt = document.getElementById('ttt'); const tttModal = document.getElementById('tttModal'); const openTTT = document.getElementById('openTTT'); const closeTTT = document.getElementById('closeTTT'); const resetTTT = document.getElementById('resetTTT'); const tttInfo = document.getElementById('tttInfo');
+    let board = ['', '', '', '', '', '', '', '', '']; let player = 'X';
+    function drawBoard() {ttt.innerHTML = ''; board.forEach((v, i) => {const c = document.createElement('div'); c.className = 'cell'; c.textContent = v; c.onclick = () => move(i); ttt.appendChild(c);});}
+    function win(b) {const L = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]; return L.find(([a, b, c]) => board[a] && board[a] === board[b] && board[a] === board[c]);}
+    function free() {return board.map((v, i) => v ? null : i).filter(v => v !== null);}
+    function ai() {
+      const f = free(); if (!f.length) return; // simple: win, block, center, random
+      const lines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+      const best = (ch) => {for (const [a, b, c] of lines) {const arr = [board[a], board[b], board[c]]; if (arr.filter(x => x === ch).length === 2 && arr.includes('')) {const id = [a, b, c][arr.indexOf('')]; if (board[id] === '') return id;} } return null};
+      let m = best('O'); if (m !== null) return m; m = best('X'); if (m !== null) return m; if (board[4] === '') return 4; return f[Math.floor(Math.random() * f.length)];
+    }
+    function move(i) {
+      if (board[i] || win(board)) return; board[i] = player; drawBoard(); if (win(board)) {tttInfo.textContent = 'You win! 🎉'; return;} if (!free().length) {tttInfo.textContent = 'Draw!'; return;} // AI
+      const j = ai(); if (j !== undefined) {board[j] = 'O'; drawBoard(); if (win(board)) {tttInfo.textContent = 'AI wins 😅'; return;} if (!free().length) {tttInfo.textContent = 'Draw!'; return;} }
+    }
+    function reset() {board = ['', '', '', '', '', '', '', '', '']; tttInfo.textContent = 'You are X. First to 3 in a row wins.'; drawBoard();}
+    openTTT.onclick = () => {tttModal.style.display = 'flex'; reset();}
+    closeTTT.onclick = () => {tttModal.style.display = 'none'}
+    resetTTT.onclick = reset;
+
+    // ---- CHATBOT with hidden commands ----
+    const chat = document.getElementById('chat'); const chatFab = document.getElementById('chatFab'); const chatLog = document.getElementById('chatLog'); const chatInput = document.getElementById('chatInput'); const sendChat = document.getElementById('sendChat');
+    document.getElementById('closeChat').onclick = () => chat.style.display = 'none';
+    chatFab.onclick = () => {chat.style.display = (chat.style.display === 'flex') ? 'none' : 'flex'; chatInput.focus();};
+    function addMsg(t, me = false) {const div = document.createElement('div'); div.className = 'msg' + (me ? ' me' : ''); div.textContent = t; chatLog.appendChild(div); chatLog.scrollTop = chatLog.scrollHeight}
+    function bot(text) {
+      const s = text.toLowerCase();
+      if (/help/.test(s)) return "Hidden: 'photo bhejo', 'gaana', 'impress', 'tic', 'love'";
+      if (/hello|hi|hey|namaste/.test(s)) return 'Hey babe 💖, kaise ho?';
+      if (/love|❤️|❤/.test(s)) return 'Love you 3000 ✨';
+      if (/photo bhejo|pic do|photo/.test(s)) return 'Photo upload karo top pe — tumhari hi best 😍';
+      if (/gaana|song|music/.test(s)) return 'Music chalu? Add your file then play ▶';
+      if (/impress/.test(s)) return 'Click‑to‑Impress start karo — section Mini Game!';
+      if (/tic/.test(s)) {openTTT.click(); return 'Tic‑Tac‑Toe khul gaya 🎮';}
+      return 'Hmm… interesting! Aur batao 💬';
+    }
+    sendChat.onclick = () => {const v = chatInput.value.trim(); if (!v) return; addMsg(v, true); setTimeout(() => addMsg(bot(v)), 350); chatInput.value = '';}
+    chatInput.addEventListener('keydown', e => {if (e.key === 'Enter') sendChat.click();})
+
+    // ---- MUSIC CONTROLS (simple) ----
+    const audio = document.getElementById('bgMusic');
+    document.addEventListener('keydown', e => {if (e.code === 'Space') {e.preventDefault(); if (audio.paused) audio.play(); else audio.pause();} });
+
+    // ---- EMAILJS CONTACT ----
+    // 1) Create an EmailJS account, add a Service + Template.
+    // 2) Replace YOUR_PUBLIC_KEY, YOUR_SERVICE_ID, YOUR_TEMPLATE_ID below.
+    if (window.emailjs) {emailjs.init('YOUR_PUBLIC_KEY');}
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', e.target);
+        alert('Message sent! I will reply soon.'); e.target.reset();
+      } catch (err) {console.error(err); alert('EmailJS error. Please configure your keys.');}
+    });
+  </script>
+</body>
+
+</html>
